@@ -13,6 +13,6 @@ public record CommentOutput(
         OffsetDateTime createdAt
 ) {
     public static CommentOutput create(Comment comment){
-        return new CommentOutput(comment.getId(), comment.getText(), comment.getText(), comment.getCreatedAt());
+        return new CommentOutput(comment.getId(), comment.getText(), comment.getAuthor(), comment.getCreatedAt());
     }
 }

@@ -38,8 +38,8 @@ public class CommentController {
           throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT);
       }
         Comment comment = Comment.builder()
-                .text(input.text())
-                .author(input.author())
+                .text(valid.text())
+                .author(valid.author())
                 .createdAt(OffsetDateTime.now(ZoneId.systemDefault()))
                 .build();
 

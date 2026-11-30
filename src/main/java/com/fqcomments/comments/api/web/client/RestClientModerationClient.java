@@ -1,7 +1,6 @@
 package com.fqcomments.comments.api.web.client;
 
 import com.fqcomments.comments.api.model.CommentInput;
-import com.fqcomments.comments.domain.model.Comment;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -17,7 +16,8 @@ public class RestClientModerationClient implements ModerationClient {
     @Override
     public CommentInput validateComment(CommentInput comment) {
         return client.post()
-                .uri("/api/moderation")
+                .uri("/api/moderate")
+                .body(comment)
                 .retrieve()
                 .body(CommentInput.class);
     }
