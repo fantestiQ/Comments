@@ -6,20 +6,20 @@ import com.fqcomments.comments.api.web.client.ModerationClient;
 import com.fqcomments.comments.domain.model.Comment;
 import com.fqcomments.comments.domain.repository.CommentRepository;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.ObjectUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.server.ResponseStatusException;import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.Objects;
-import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("api/comments")
@@ -53,4 +53,17 @@ public class CommentController {
         return ResponseEntity.created(uri).body(output);
 
     }
+
+    @GetMapping("/{id}")
+    public  ResponseEntity<CommentOutput> getById(@PathVariable UUID id){
+        Comment comment = repository.findById(id).orElseThrow(()->  new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok(CommentOutput.create(comment));
+    }
+
+    @GetMapping
+    public  ResponseEntity<Page<Comment>> getComments(@PageableDefault Pageable pageable){
+        Page<Comment> comments = repository.findAll(pageable);
+        return ResponseEntity.ok(comments);
+    }
+
 }
